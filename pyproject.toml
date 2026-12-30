@@ -99,6 +99,7 @@ ignore = [
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["D", "ANN401", "S", "PLR0915", "PLC0415", "N802"]
 "tests/crosscheck/**" = ["D", "ANN", "T201", "INP001"]
+"tests/openrefine/**" = ["D", "T201", "INP001", "S310", "S603", "PLR0915", "C901", "PLR0912"]
 
 [tool.ruff.lint.pydocstyle]
 convention = "google"
