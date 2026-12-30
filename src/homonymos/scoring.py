@@ -7,8 +7,13 @@ of points and a sentence that says why, so a score can always be explained in wo
 Evidence                                  Points
 ========================================  ======
 same name as written / two spellings      +4 / +3
+one name within the other (2+ parts)      +3
 similar names                             +1
+one name part shared, nothing else        +1
+same praenomen / different praenomen      +1 / -4
 same father's name / similar / different  +4 / +1 / -6
+same filiation / different filiation      +1 / -6
+freeborn (C. f.) and freed (C. l.)        -6
 same place / different place              +2 / -1
 dates overlap / within one generation     +2 / 0
 dates a generation apart / beyond a life  -4 / -8
@@ -16,7 +21,10 @@ same role                                 +1
 same source                               -6
 ========================================  ======
 
-Names that are neither the same nor similar are not scored at all.
+Names that are neither the same nor similar, nor one within the other, are not scored
+at all. Names are compared without their praenomen, filiation and tribe (see
+:mod:`homonymos.nameparts`); the praenomen and the filiation are then evidence of their
+own. The filiation counts only where a father's name is not given on both sides.
 """
 
 from __future__ import annotations
@@ -24,6 +32,7 @@ from __future__ import annotations
 from enum import Enum
 from typing import NamedTuple
 
+from .nameparts import NameParts, parse_name
 from .names import name_key, plain
 from .records import Record
 from .settings import DEFAULT, Settings
@@ -37,10 +46,17 @@ class Kind(Enum):
 
     SAME_NAME = "same name"
     NAME_SPELLINGS = "same name in two spellings"
+    NAME_CONTAINED = "one name within the other"
     SIMILAR_NAME = "similar names"
+    NAME_PART = "one name part shared"
+    SAME_PRAENOMEN = "same praenomen"
+    DIFFERENT_PRAENOMEN = "different praenomina"
     SAME_FATHER = "same father's name"
     SIMILAR_FATHER = "similar father's names"
     DIFFERENT_FATHER = "different father's names"
+    SAME_FILIATION = "same filiation"
+    DIFFERENT_FILIATION = "different filiation"
+    DIFFERENT_STATUS = "one freeborn, one freed"
     SAME_PLACE = "same place"
     DIFFERENT_PLACE = "different places"
     DATES_OVERLAP = "dates overlap"
@@ -87,14 +103,62 @@ class Score(NamedTuple):
         return any(e.kind is kind for e in self.evidence)
 
 
-def _names(a: Record, b: Record, s: Settings) -> Evidence | None:
-    ka, kb = name_key(a.name, s.rules), name_key(b.name, s.rules)
+def _part_keys(n: NameParts, rules: str) -> frozenset[str]:
+    return frozenset(k for k in (name_key(p, rules) for p in n.parts) if k)
+
+
+def _names(a: Record, b: Record, s: Settings) -> Evidence | None:  # noqa: PLR0911 - one return per row of the table
+    na, nb = parse_name(a.name, s.rules), parse_name(b.name, s.rules)
+    ka, kb = name_key(na.core, s.rules), name_key(nb.core, s.rules)
     if ka and ka == kb:
-        if plain(a.name) == plain(b.name):
-            return Evidence(4, Kind.SAME_NAME, f"same name ({a.name})")
-        return Evidence(3, Kind.NAME_SPELLINGS, f"same name in two spellings ({a.name} / {b.name})")
-    if ka and kb and jaro_winkler(ka, kb) >= s.similar:
-        return Evidence(1, Kind.SIMILAR_NAME, f"similar names ({a.name} / {b.name})")
+        if plain(na.core) == plain(nb.core):
+            return Evidence(4, Kind.SAME_NAME, f"same name ({na.core})")
+        return Evidence(3, Kind.NAME_SPELLINGS, f"same name in two spellings ({na.core} / {nb.core})")
+    if not (ka and kb):
+        return None
+    pa, pb = _part_keys(na, s.rules), _part_keys(nb, s.rules)
+    short, long_ = (pa, pb) if len(pa) <= len(pb) else (pb, pa)
+    contained = short <= long_ and len(short) < len(long_)
+    if contained and len(short) >= 2:
+        return Evidence(3, Kind.NAME_CONTAINED, f"one name within the other ({na.core} / {nb.core})")
+    if jaro_winkler(ka, kb) >= s.similar:
+        return Evidence(1, Kind.SIMILAR_NAME, f"similar names ({na.core} / {nb.core})")
+    if contained:
+        shared = next(p for p in (na.parts if len(pa) <= len(pb) else nb.parts) if name_key(p, s.rules))
+        return Evidence(1, Kind.NAME_PART, f"one name part shared ({shared}), nothing else of the name")
+    return None
+
+
+def _praenomen(a: Record, b: Record, s: Settings) -> Evidence | None:
+    pa, pb = parse_name(a.name, s.rules).praenomen, parse_name(b.name, s.rules).praenomen
+    if not (pa and pb):
+        return None
+    if pa == pb:
+        return Evidence(1, Kind.SAME_PRAENOMEN, f"same praenomen ({pa}.)")
+    return Evidence(
+        -4,
+        Kind.DIFFERENT_PRAENOMEN,
+        f"different praenomina ({pa}. / {pb}.): often brothers, or father and son",
+    )
+
+
+def _filiation(a: Record, b: Record, s: Settings) -> Evidence | None:
+    if a.patronym and b.patronym:
+        return None  # the father's names themselves are compared
+    fa, fb = parse_name(a.name, s.rules).father, parse_name(b.name, s.rules).father
+    if not (fa and fb):
+        return None
+    if fa == fb:
+        return Evidence(1, Kind.SAME_FILIATION, f"same filiation ({fa}. f.)")
+    return Evidence(-6, Kind.DIFFERENT_FILIATION, f"different filiation ({fa}. f. / {fb}. f.)")
+
+
+def _status(a: Record, b: Record, s: Settings) -> Evidence | None:
+    na, nb = parse_name(a.name, s.rules), parse_name(b.name, s.rules)
+    if (na.freed and nb.father) or (nb.freed and na.father):
+        return Evidence(
+            -6, Kind.DIFFERENT_STATUS, "one freeborn (with a filiation), one freed (with a patron)"
+        )
     return None
 
 
@@ -146,7 +210,7 @@ def _source(a: Record, b: Record, s: Settings) -> Evidence | None:
     return None
 
 
-_RULES = (_father, _place, _dates, _role, _source)
+_RULES = (_praenomen, _father, _filiation, _status, _place, _dates, _role, _source)
 
 
 def score_pair(a: Record, b: Record, settings: Settings = DEFAULT) -> Score | None:

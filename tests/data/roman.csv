@@ -1,0 +1,18 @@
+id,name,patronym,place,date_from,date_to,role,source,true_person,note
+r01,Q. Baebius Q. f. Gal. Hispanus,,Saguntum,118,135,consul,dedication 1,R1,full name with filiation and tribe
+r02,Q. Baebius Hispanus Marcellus Silo,,Roma,125,130,consul,list 2,R1,the long form of the same man
+r03,Κόιντος Βαίβιος Ἱσπανός,,Ephesos,128,128,proconsul,honorific decree 3,R1,the same man in Greek
+r04,Q. Baebius Q. f. Hispanus,,Saguntum,172,172,quaestor,dedication 4,R2,his son: same name and filiation a generation later
+r05,L. Baebius Q. f. Hispanus,,Saguntum,125,125,tribunus,dedication 5,R3,his brother: another praenomen
+r06,C. Iulius C. f. Fab. Rufus,,Lugdunum,55,65,sacerdos,altar 6,R4,
+r07,C. Iul. Rufus,,Lugdunum,58,62,sacerdos,list 7,R4,the nomen abbreviated
+r08,Γάιος Ἰούλιος Ῥοῦφος,,Pergamon,62,62,,decree 8,R4,the same man in Greek abroad
+r09,C. Iulius M. f. Rufus,,Lugdunum,61,61,,tombstone 9,R5,a namesake with another father
+r10,C. Iulius Rufus,,Lugdunum,58,62,,list 7,R6,a second man of that name in the same list
+r11,C. Iulius C. l. Rufus,,Lugdunum,60,60,,tombstone 11,R7,a freedman of a Gaius Iulius
+r12,Ti. Claudius Ti. f. Quir. Nero,,Roma,85,95,praefectus,inscription 12,R8,
+r13,Tib. Cl. Nero,,Roma,88,92,praefectus,diploma 13,R8,both praenomen and nomen abbreviated otherwise
+r14,Iulia C. f. Procula,,Nemausus,135,145,flaminica,dedication 14,R9,a woman: no praenomen
+r15,Iulia Procula,,Nemausus,138,142,flaminica,dedication 15,R9,
+r16,C. Ovinius Paternus,,Roma,150,150,consul,fasti 16,R10,
+r17,Paternus,,Roma,150,150,consul,letter 17,R10,named by his cognomen alone

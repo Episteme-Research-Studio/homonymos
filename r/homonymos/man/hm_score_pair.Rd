@@ -22,8 +22,14 @@ sentence that says why:
 \details{
 \tabular{ll}{
    Evidence \tab Points \cr
-   same name as written / two spellings / similar \tab +4 / +3 / +1 \cr
+   same name as written / two spellings \tab +4 / +3 \cr
+   one name within the other (two or more parts) \tab +3 \cr
+   similar names \tab +1 \cr
+   one name part shared, nothing else \tab +1 \cr
+   same praenomen / different praenomen \tab +1 / -4 \cr
    same father's name / similar / different \tab +4 / +1 / -6 \cr
+   same filiation / different filiation \tab +1 / -6 \cr
+   freeborn (\emph{C. f.}) and freed (\emph{C. l.}) \tab -6 \cr
    same place / different place \tab +2 / -1 \cr
    dates overlap / within one generation \tab +2 / 0 \cr
    dates a generation apart / beyond a life \tab -4 / -8 \cr
@@ -32,7 +38,10 @@ sentence that says why:
 }
 
 
-Names that are neither the same nor similar are not scored at all.
+Names that are neither the same nor similar, nor one within the other, are not scored
+at all. Names are compared without praenomen, filiation and tribe (see
+\code{\link[=hm_name_parts]{hm_name_parts()}}); the filiation counts only where a father's name is not given on
+both sides.
 }
 \examples{
 recs <- hm_read(system.file("extdata", "attestations.csv", package = "homonymos"))

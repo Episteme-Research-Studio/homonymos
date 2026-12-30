@@ -18,9 +18,9 @@ A data frame with columns \code{a}, \code{b}, \code{score}, \code{band} and \cod
 first, then by ids. Within a pair, \code{a} is the record that comes first in \code{recs}.
 }
 \description{
-Records are compared only within a block (the first letters of the name key), which
-keeps large tables tractable; the cost is that spellings differing in their first
-letters are never compared.
+Records are compared within a block (the first letters of the key of the name proper)
+and, under the classical rules, when their names share a part, so that \emph{Pacatianus}
+meets \emph{Claudius Sollemnius Pacatianus}. Each pair is compared once.
 }
 \examples{
 recs <- hm_read(system.file("extdata", "attestations.csv", package = "homonymos"))

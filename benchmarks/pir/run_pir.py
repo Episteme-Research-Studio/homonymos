@@ -34,6 +34,7 @@ from collections import Counter
 from pathlib import Path
 
 from homonymos import Band, Record, candidates, name_key, score_pair
+from homonymos.nameparts import parse_name
 
 PRAENOMINA = {
     "A",
@@ -66,27 +67,40 @@ NEGATION = re.compile(r"\b(vix|non|nec|neque|minime|haud)\b", re.I)
 CONSUL = re.compile(r"cos\.[^;]*?\ba\.\s*(\d{1,4})(?:\s*=\s*(\d{1,3}))?")
 
 
-def clean_name(annotated: str) -> str:
-    """The first name form in the entry, without markup, praenomen or filiation."""
+def clean_name(annotated: str, roman: bool = True) -> str:
+    """The entry's name form, without markup or editors' remarks.
+
+    Expansions of abbreviations, which the PIR writes in round brackets attached to the
+    word (``Aur(elius)``), are kept as letters; remarks in brackets after a space are
+    dropped; restored letters in square brackets are kept. With ``roman`` (Homonymos 0.2,
+    which reads Roman names itself) praenomen, filiation and tribe stay in the name;
+    without it (as 0.1 needed) they are removed here.
+    """
     flat = html.unescape(re.sub(r"<[^>]+>", " ", annotated))
-    parts = re.split(r"\b(plenius|rectius|vel|sive|an|i\. e\.)\s", flat)
-    text = parts[0]
-    for connector, form in zip(parts[1::2], parts[2::2], strict=True):
+    forms = re.split(r"\b(plenius|rectius|vel|sive|an|i\. e\.)\s", flat)
+    text = forms[0]
+    for connector, form in zip(forms[1::2], forms[2::2], strict=True):
         if connector in ("plenius", "rectius"):  # the fuller or the corrected form
             text = form
-    text = re.sub(r"\([^)]*\)|\{\{[^}]*\}\}", " ", text)  # editors' remarks in round brackets
+    text = re.sub(r"(?<=\w)\(([^)\s]*)\)", r"\1", text)  # Aur(elius) -> Aurelius
+    text = re.sub(r"\([^)]*\)|\{\{[^}]*\}\}", " ", text)  # remarks
     text = re.sub(r"[\[\]]", "", text)  # restored letters stay, as Homonymos reads them
-    text = FILIATION.sub(" ", text)
-    words = [w for w in re.split(r"\s+", text) if w]
-    words = [
-        w for w in words if w.rstrip(".?") not in PRAENOMINA and not re.fullmatch(r"[A-Z][a-z]{0,2}\.", w)
-    ]
-    words = [w for w in words if not w.endswith("...") and "---" not in w]  # names broken off in the source
-    return " ".join(w.strip(".,;?") for w in words if re.search(r"[A-Za-z]{3}", w))
+    text = text.split("=")[0]  # a second name form after '=' is the same person's
+    if not roman:
+        text = FILIATION.sub(" ", text)
+    words = [w for w in re.split(r"\s+", text) if w and not w.endswith("...") and "---" not in w]
+    if not roman:
+        words = [
+            w for w in words if w.rstrip(".?") not in PRAENOMINA and not re.fullmatch(r"[A-Z][a-z]{0,2}\.", w)
+        ]
+        return " ".join(w.strip(".,;?") for w in words if re.search(r"[A-Za-z]{3}", w))
+    words = [w.strip(",;?") for w in words]
+    words = [w for w in words if re.search(r"[A-Za-z]{3}", w) or re.fullmatch(r"[A-Z][a-z]{0,3}'?\.", w)]
+    return " ".join(words) if any(re.search(r"[A-Za-z]{3}", w) for w in words) else ""
 
 
-def to_record(row: dict[str, str]) -> Record | None:
-    name = clean_name(row["annotated"])
+def to_record(row: dict[str, str], roman: bool = True) -> Record | None:
+    name = clean_name(row["annotated"], roman)
     if not name:
         return None
     fil = FILIATION.search(re.sub(r"<[^>]+>", " ", row["annotated"]))
@@ -98,7 +112,7 @@ def to_record(row: dict[str, str]) -> Record | None:
     return Record(
         id=row["reference"],
         name=name,
-        patronym=fil.group(1) if fil else "",
+        patronym=fil.group(1) if fil and not roman else "",  # 0.2 reads the filiation from the name
         place=(row["origin"] or "").strip(),
         date_from=year,
         date_to=year,
@@ -135,26 +149,30 @@ def editor_pairs(rows: list[dict[str, str]]) -> dict[tuple[str, str], str]:
 
 def why_missed(a: Record, b: Record) -> str:
     """Sort a missed identification by what kept it from the reviewer."""
-    ka, kb = name_key(a.name), name_key(b.name)
-    if ka[:3] != kb[:3]:
-        ta, tb = {name_key(w) for w in a.name.split()}, {name_key(w) for w in b.name.split()}
-        if ta & tb:
-            return "names share a part, but not their first letters (never compared)"
-        return "names share no part at all (an identification made on other evidence)"
     s = score_pair(a, b)
-    if s is None:
-        return "compared, but the names are neither the same nor similar (one has more names)"
-    return f"compared and scored, but below the 'possible' threshold ({s.points} points)"
+    if s is not None:
+        return f"compared and scored, but below the 'possible' threshold ({s.points} points)"
+    ta = {name_key(w) for w in parse_name(a.name).parts}
+    tb = {name_key(w) for w in parse_name(b.name).parts}
+    if not ta & tb:
+        return "names share no part at all (an identification made on other evidence)"
+    return "names share some parts, but neither is within the other (e.g. a different nomen)"
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("pir_csv", type=Path)
     ap.add_argument("--write", type=Path, help="also write the converted records as a Homonymos CSV")
+    ap.add_argument(
+        "--as-0.1",
+        dest="old",
+        action="store_true",
+        help="convert names as version 0.1 needed (praenomen and filiation removed beforehand)",
+    )
     a = ap.parse_args()
     with a.pir_csv.open(encoding="utf-8") as fh:
         rows = [r for r in csv.DictReader(fh) if re.fullmatch(r"PIR [A-Z]\d? \d{4}[a-z]?", r["reference"])]
-    recs = [x for x in (to_record(r) for r in rows) if x is not None]
+    recs = [x for x in (to_record(r, roman=not a.old) for r in rows) if x is not None]
     if a.write:
         with a.write.open("w", encoding="utf-8", newline="") as fh:
             w = csv.writer(fh, lineterminator="\n")

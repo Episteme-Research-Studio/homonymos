@@ -10,7 +10,7 @@ from hypothesis import strategies as st
 
 from homonymos.decisions import Decision
 from homonymos.names import name_key, plain
-from homonymos.pairs import candidates
+from homonymos.pairs import candidates, core_key
 from homonymos.records import Record
 from homonymos.resolve import resolve
 from homonymos.scoring import Band, band, score_pair
@@ -33,7 +33,22 @@ NAMES = [
     "",
 ]
 text = st.text(max_size=20)
-name = st.sampled_from(NAMES) | text
+ROMAN = [
+    "C. Iulius C. f. Fab. Rufus",
+    "C. Iul. Rufus",
+    "Γάιος Ἰούλιος Ῥοῦφος",
+    "C. Iulius M. f. Rufus",
+    "C. Iulius C. l. Rufus",
+    "L. Iulius Rufus",
+    "Q. Baebius Hispanus",
+    "Q. Baebius Hispanus Marcellus Silo",
+    "Baebius Hispanus",
+    "Paternus",
+    "C. Ovinius Paternus",
+    "Ti. Cl. Nero",
+    "Tib. Claudius Ti. f. Nero",
+]
+name = st.sampled_from(NAMES) | st.sampled_from(ROMAN) | text
 year = st.none() | st.integers(min_value=-800, max_value=600)
 
 
@@ -100,7 +115,7 @@ def test_likely_always_rests_on_name_and_father(a: Record, b: Record) -> None:
     if s is not None and band(s) is Band.LIKELY:
         assert a.patronym
         assert b.patronym
-        assert name_key(a.name) == name_key(b.name)
+        assert core_key(a.name, "classical") == core_key(b.name, "classical")  # the name proper
 
 
 @given(st.lists(records(), min_size=0, max_size=12, unique_by=lambda r: r.id))

@@ -23,7 +23,9 @@ from typing import Any
 from urllib.parse import parse_qs, unquote, urlparse
 
 from . import __version__
+from .nameparts import parse_name
 from .names import name_key
+from .pairs import blocks, core_key, part_blocks
 from .records import Record
 from .scoring import Band, Score, band, score_pair
 from .settings import DEFAULT, Settings
@@ -110,11 +112,8 @@ class Index:
         """Index the reference records."""
         self.settings = settings
         self.by_id = {r.id: r for r in records}
-        self._blocks: dict[str, list[Record]] = {}
-        for r in records:
-            k = name_key(r.name, settings.rules)
-            if k:
-                self._blocks.setdefault(k[: settings.block], []).append(r)
+        self._blocks = blocks(records, settings)
+        self._parts = part_blocks(records, settings) if settings.rules == "classical" else {}
 
     def __len__(self) -> int:
         """Return how many reference records there are."""
@@ -129,9 +128,14 @@ class Index:
         """
         s = self.settings
         qr = query_record(q)
-        k = name_key(qr.name, s.rules)
+        k = core_key(qr.name, s.rules)
+        pool: dict[str, Record] = {}
+        if k:
+            pool.update((r.id, r) for r in self._blocks.get(k[: s.block], []))
+            for part in parse_name(qr.name, s.rules).parts:
+                pool.update((r.id, r) for r in self._parts.get(name_key(part, s.rules), []))
         scored: list[tuple[Score, Band, Record]] = []
-        for r in self._blocks.get(k[: s.block], []) if k else []:
+        for r in pool.values():
             sc = score_pair(qr, r, s)
             if sc is not None:
                 scored.append((sc, band(sc, s), r))

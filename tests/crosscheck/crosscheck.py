@@ -21,6 +21,7 @@ from homonymos import Decision, candidates, read_records, resolve
 
 HERE = Path(__file__).parent
 GOLD = HERE.parent / "data" / "attestations.csv"
+ROMAN = HERE.parent / "data" / "roman.csv"
 
 
 def r(code: str) -> None:
@@ -59,7 +60,7 @@ def main(n: int) -> int:
     with synth.open("w", encoding="utf-8") as fh:
         subprocess.run([sys.executable, str(HERE / "make_synthetic.py"), str(n)], stdout=fh, check=True)
     ok = True
-    for name, src in (("gold", GOLD), ("synthetic", synth)):
+    for name, src in (("gold", GOLD), ("roman", ROMAN), ("synthetic", synth)):
         py = [
             (c.a, c.b, str(c.score.points), c.band.value, c.score.reasons)
             for c in candidates(read_records(src), minimum=-100)

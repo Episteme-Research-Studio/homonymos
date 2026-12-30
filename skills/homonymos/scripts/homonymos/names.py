@@ -4,8 +4,8 @@ A name is reduced to a *key* in two steps:
 
 1. :func:`plain` removes case and accents, writes a Greek rough breathing as ``h``,
    transliterates Greek letters, and keeps the letters a-z only.
-2. :func:`name_key` then, under the ``classical`` rules, brings Latin endings to their
-   Greek forms (*-ius* > *-ios*, *-us* > *-os*, *-um* > *-on*) and merges letter groups
+2. :func:`name_key` then, word by word under the ``classical`` rules, brings Latin
+   endings to their Greek forms (*-ius* > *-ios*, *-us* > *-os*, *-um* > *-on*) and merges letter groups
    that Greek and Latin spell differently (*ph/f*, *c/k*, *ae/ai*, *ei/i* ...). Under
    both rules doubled letters are collapsed.
 
@@ -115,6 +115,19 @@ def plain(text: str) -> str:
     return "".join(ch for ch in s if "a" <= ch <= "z")
 
 
+def _word_key(word: str, rules: str) -> str:
+    """One word's letters, with the classical ending and merges applied to the word alone."""
+    s = plain(word)
+    if rules == "classical":
+        for ending, greek in ENDINGS:
+            if s.endswith(ending) and len(s) >= len(ending) + MIN_STEM:
+                s = s[: -len(ending)] + greek
+                break
+        for a, b in MERGES:
+            s = s.replace(a, b)
+    return s
+
+
 @cache
 def name_key(text: str, rules: str = "classical") -> str:
     """Return the comparison key of a name.
@@ -136,14 +149,7 @@ def name_key(text: str, rules: str = "classical") -> str:
     """
     if rules not in RULES:
         raise ValueError(f"rules must be one of {', '.join(RULES)}, not {rules!r}")
-    s = plain(text)
-    if rules == "classical":
-        for ending, greek in ENDINGS:
-            if s.endswith(ending) and len(s) >= len(ending) + MIN_STEM:
-                s = s[: -len(ending)] + greek
-                break
-        for a, b in MERGES:
-            s = s.replace(a, b)
+    s = "".join(_word_key(w, rules) for w in (text or "").split())
     out: list[str] = []
     for ch in s:
         if not out or out[-1] != ch:

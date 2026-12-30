@@ -16,7 +16,7 @@ case, accents, Greek letters and doubled letters).}
 A character vector of keys.
 }
 \description{
-Under the \code{"classical"} rules Latin endings are brought to their Greek forms
+Under the \code{"classical"} rules, word by word, Latin endings are brought to their Greek forms
 (\emph{-ius} to \emph{-ios}, \emph{-us} to \emph{-os}, \emph{-um} to \emph{-on}) and letter groups that Greek and
 Latin spell differently are merged (\emph{ph/f}, \emph{c/k}, \emph{ae/ai}, \emph{ei/i} and others). Under
 both rules doubled letters are collapsed. Two names with the same key count as the

@@ -32,7 +32,7 @@
   gsub("[^a-z]", "", s)
 }
 
-.key1 <- function(s, rules) {
+.word1 <- function(s, rules) {
   if (rules == "classical") {
     for (e in names(.endings)) {
       if (endsWith(s, e) && nchar(s) >= nchar(e) + .min_stem) {
@@ -42,6 +42,13 @@
     }
     s <- stri_replace_all_fixed(s, names(.merges), unname(.merges), vectorize_all = FALSE)
   }
+  s
+}
+
+.key1 <- function(text, rules) {
+  if (is.na(text)) return("")
+  words <- strsplit(trimws(text), "\\s+")[[1]]
+  s <- paste(vapply(words, function(w) .word1(.plain1(w), rules), ""), collapse = "")
   ch <- strsplit(s, "")[[1]]
   if (!length(ch)) return("")
   paste(ch[c(TRUE, ch[-1] != ch[-length(ch)])], collapse = "")
@@ -63,7 +70,7 @@ hm_plain <- function(text) {
 
 #' The comparison key of a name
 #'
-#' Under the `"classical"` rules Latin endings are brought to their Greek forms
+#' Under the `"classical"` rules, word by word, Latin endings are brought to their Greek forms
 #' (*-ius* to *-ios*, *-us* to *-os*, *-um* to *-on*) and letter groups that Greek and
 #' Latin spell differently are merged (*ph/f*, *c/k*, *ae/ai*, *ei/i* and others). Under
 #' both rules doubled letters are collapsed. Two names with the same key count as the
@@ -79,5 +86,5 @@ hm_plain <- function(text) {
 hm_key <- function(text, rules = "classical") {
   if (!(length(rules) == 1 && rules %in% .rules))
     stop("rules must be one of ", paste(.rules, collapse = ", "), call. = FALSE)
-  vapply(hm_plain(text), .key1, "", rules = rules, USE.NAMES = FALSE)
+  vapply(as.character(text), .key1, "", rules = rules, USE.NAMES = FALSE)
 }

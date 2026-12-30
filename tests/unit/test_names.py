@@ -73,6 +73,9 @@ class TestNameKey:
         assert name_key("Pius") == "pius"
         assert name_key("Marius") == "marios"
 
+    def test_endings_apply_to_each_word(self) -> None:
+        assert name_key("Iulius Rufus") == name_key("Ἰούλιος Ῥοῦφος") == "iuliosrufos"
+
     def test_doubled_letters_collapse(self) -> None:
         assert name_key("Kallias", "plain") == "kalias"
 
