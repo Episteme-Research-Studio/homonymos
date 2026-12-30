@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import csv
 import io
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -141,3 +142,16 @@ def test_installed_entry_point(gold_path: Path) -> None:
     )
     assert p.returncode == 0
     assert p.stdout.startswith("a,b,score")
+
+
+def test_output_is_utf8_on_a_legacy_console(gold_path: Path, tmp_path: Path) -> None:
+    """A Windows console with code page 1252 cannot print Greek; the command must not crash."""
+    env = {**os.environ, "PYTHONIOENCODING": "cp1252"}
+    p = subprocess.run(
+        [sys.executable, "-m", "homonymos", "candidates", str(gold_path)],
+        capture_output=True,
+        env=env,
+        check=False,
+    )
+    assert p.returncode == 0, p.stderr
+    assert "Διονύσιος".encode() in p.stdout or b"Dionysios" in p.stdout

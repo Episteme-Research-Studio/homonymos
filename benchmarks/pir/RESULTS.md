@@ -55,6 +55,14 @@ Why the other 175 identifications were not proposed:
    and means little. Homonymos says so by never calling such pairs more than
    *possible*.
 
+## Found along the way
+
+The export has seven references used for two entries each (PIR E 0133, PIR P 0392,
+PIR S 0060 and four more). Read as a table, Homonymos refuses such a file and names
+both rows, rather than guessing which entry an id means; the benchmark builds its
+records in memory and keeps both. Finding the 8,146 candidate pairs among 10,819
+persons took 3.5 seconds.
+
 ## Limits of this benchmark
 
 The editors' identifications were found automatically, by reading the word *idem*

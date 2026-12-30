@@ -184,8 +184,17 @@ def parser() -> argparse.ArgumentParser:
     return p
 
 
+def _utf8(stream: TextIO) -> None:
+    """Write UTF-8 whatever the console's code page, so Greek names never crash a Windows terminal."""
+    reconfigure = getattr(stream, "reconfigure", None)
+    if reconfigure is not None and (stream.encoding or "").lower().replace("-", "") != "utf8":
+        reconfigure(encoding="utf-8")
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     """Run the command line; return the exit status."""
+    for stream in (sys.stdout, sys.stderr):
+        _utf8(stream)
     args = parser().parse_args(argv)
     try:
         args.func(args)
