@@ -16,3 +16,8 @@ gold_truth <- function(recs, truth) {
 }
 
 make_recs <- function(...) do.call(rbind, lapply(c(...), function(i) rec(i)))
+
+ev <- function(a, b) {
+  sc <- hm_score_pair(rec("a", a), rec("b", b))
+  stats::setNames(sc$evidence$points, sc$evidence$kind)
+}

@@ -1,7 +1,7 @@
 {
   "title": "Homonymos: are these attestations the same person?",
   "upload_type": "software",
-  "description": "<p>Transparent record linkage for prosopography, archives and genealogy. Homonymos proposes which attestations of a name may belong to one person, with a stated reason for every point of every score, keeps a log of the reviewer's decisions, and builds persons from those decisions alone, reporting contradictions. Greek and Latin spellings of one name are brought together.</p><p>Python package and command line, OpenRefine reconciliation service, R package and agent skill, which give the same answers.</p>",
+  "description": "<p>Transparent record linkage for prosopography, archives and genealogy. Homonymos proposes which attestations of a name may belong to one person, with a stated reason for every point of every score, keeps a log of the reviewer's decisions, and builds persons from those decisions alone, reporting contradictions. Greek and Latin spellings of one name are brought together, and Roman names are read into praenomen, filiation, tribe and name proper.</p><p>Python package and command line, OpenRefine reconciliation service, R package and agent skill, which give the same answers.</p>",
   "creators": [
     {
       "name": "Hakszer, Denis",

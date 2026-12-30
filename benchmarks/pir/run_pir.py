@@ -34,7 +34,6 @@ from collections import Counter
 from pathlib import Path
 
 from homonymos import Band, Record, candidates, name_key, score_pair
-from homonymos.nameparts import parse_name
 
 PRAENOMINA = {
     "A",
@@ -95,7 +94,7 @@ def clean_name(annotated: str, roman: bool = True) -> str:
         ]
         return " ".join(w.strip(".,;?") for w in words if re.search(r"[A-Za-z]{3}", w))
     words = [w.strip(",;?") for w in words]
-    words = [w for w in words if re.search(r"[A-Za-z]{3}", w) or re.fullmatch(r"[A-Z][a-z]{0,3}'?\.", w)]
+    words = [w for w in words if re.search(r"[A-Za-z]{3}", w) or re.fullmatch(r"[A-Za-z][a-z]{0,3}'?\.", w)]
     return " ".join(words) if any(re.search(r"[A-Za-z]{3}", w) for w in words) else ""
 
 
@@ -147,8 +146,18 @@ def editor_pairs(rows: list[dict[str, str]]) -> dict[tuple[str, str], str]:
     return out
 
 
+def _father(name: str) -> str:
+    try:
+        from homonymos.nameparts import parse_name  # noqa: PLC0415 - not in 0.1
+    except ImportError:
+        return ""
+    return parse_name(name).father
+
+
 def why_missed(a: Record, b: Record) -> str:
     """Sort a missed identification by what kept it from the reviewer."""
+    from homonymos.nameparts import parse_name  # noqa: PLC0415 - not in 0.1, which this script can also measure
+
     s = score_pair(a, b)
     if s is not None:
         return f"compared and scored, but below the 'possible' threshold ({s.points} points)"
@@ -188,7 +197,7 @@ def main() -> int:
 
     print(f"PIR entries: {len(rows)}; with a readable name: {len(recs)}")
     print(
-        f"  with a father's praenomen: {sum(bool(r.patronym) for r in recs)}, a place: "
+        f"  with a father's praenomen: {sum(bool(r.patronym or _father(r.name)) for r in recs)}, a place: "
         f"{sum(bool(r.place) for r in recs)}, a consular year: {sum(r.date_from is not None for r in recs)}"
     )
     print(f"\nPairs proposed: {len(found)} ({bands[Band.LIKELY]} likely, {bands[Band.POSSIBLE]} possible)")

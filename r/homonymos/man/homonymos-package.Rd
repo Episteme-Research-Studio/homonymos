@@ -31,7 +31,7 @@ Useful links:
 
 }
 \author{
-\strong{Maintainer}: Denis Hakszer \email{denis@epistemeresearchstudio.com}
+\strong{Maintainer}: Denis Hakszer \email{denis@epistemeresearchstudio.com} (\href{https://orcid.org/0000-0002-3354-7315}{ORCID})
 
 Other contributors:
 \itemize{

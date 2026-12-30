@@ -20,7 +20,7 @@ The modules, in the order of the method:
 
 from __future__ import annotations
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 from .decisions import DECISIONS, Decision, DecisionLog, read_decisions
 from .errors import HomonymosError, InputError

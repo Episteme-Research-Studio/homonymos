@@ -7,7 +7,8 @@ abstract: >-
   proposes which attestations of a name may belong to one person, with a stated reason
   for every point of every score, keeps a log of the reviewer's decisions, and builds
   persons from those decisions alone, reporting contradictions. Greek and Latin
-  spellings of one name are brought together. Python package and command line,
+  spellings of one name are brought together, and Roman names are read into praenomen,
+  filiation, tribe and name proper. Python package and command line,
   OpenRefine reconciliation service, R package and agent skill.
 authors:
   - family-names: Hakszer
@@ -15,7 +16,7 @@ authors:
     orcid: "https://orcid.org/0000-0002-3354-7315"
     affiliation: "Episteme Research Studio, s.r.o."
     email: denis@epistemeresearchstudio.com
-version: 0.1.0
+version: 0.2.0
 date-released: "2026-12-31"
 license: MIT
 repository-code: "https://github.com/Episteme-Research-Studio/homonymos"

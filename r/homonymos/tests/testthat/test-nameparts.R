@@ -10,7 +10,9 @@ test_that("Roman names are read into praenomen, filiation and the name proper", 
   expect_true(np("L. Licinius L. l. Felix")$freed)
   expect_equal(np("L. Licinius L. l. Felix")$father, "")
   expect_equal(np("Gaius Iulius Rufus")$praenomen, "C")
-  expect_equal(np("\u0393\u03ac\u03b9\u03bf\u03c2 \u1f38\u03bf\u03cd\u03bb\u03b9\u03bf\u03c2 \u1fec\u03bf\u1fe6\u03c6\u03bf\u03c2")$praenomen, "C")
+  greek <- paste("\u0393\u03ac\u03b9\u03bf\u03c2", "\u1f38\u03bf\u03cd\u03bb\u03b9\u03bf\u03c2",
+                 "\u1fec\u03bf\u1fe6\u03c6\u03bf\u03c2")
+  expect_equal(np(greek)$praenomen, "C")
   expect_equal(np("M. Aur. Antoninus")$parts, c("Aurelius", "Antoninus"))
   expect_equal(np("Dionysios")$parts, "Dionysios")
 })

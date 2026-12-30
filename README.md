@@ -5,12 +5,16 @@
 Dionysios son of Hermias appears in four inscriptions from Rhodes. A miller is entered
 in three parish registers under three spellings. Prosopographers, archivists and
 genealogists decide every day whether such records are one person or several, and the
-decisions usually vanish into a spreadsheet.
+decisions usually vanish into a spreadsheet. *C. Iulius C. f. Fab. Rufus* on an altar at
+Lugdunum, *C. Iul. Rufus* in a list and *Γάιος Ἰούλιος Ῥοῦφος* in a decree at Pergamon may
+be one priest, or a priest, his namesake and a freedman of the family.
 
 Homonymos proposes the pairs worth deciding, gives a stated reason for every point of
 every score, keeps a log of what the reviewer decided and why, and builds persons from
 those decisions alone, reporting any that contradict each other. Greek and Latin
-spellings of one name are brought together (Διονύσιος, Dionysios, Dionysius).
+spellings of one name are brought together (Διονύσιος, Dionysios, Dionysius), and Roman
+names are read as an epigrapher reads them: praenomen, filiation, freedman's mark, tribe
+and name proper, in Latin or Greek script.
 
 It comes in four forms that give the same answers:
 
@@ -26,20 +30,29 @@ never touches the network except to answer OpenRefine on your own machine.
 
 ## The method
 
-Records are compared only within a block (the first three letters of the name's key).
-Each pair is scored with a short, fixed list of evidence:
+Roman names are first read into their parts; names are then compared without
+praenomen, filiation and tribe, which become evidence of their own. Records are
+compared when the keys of their names share the first three letters, or when their
+names share a part (*Pacatianus*, *Claudius Sollemnius Pacatianus*). Each pair is scored
+with a short, fixed list of evidence:
 
 | Evidence | Points |
 | --- | --- |
-| same name, as written / in two spellings / merely similar | +4 / +3 / +1 |
+| same name, as written / in two spellings | +4 / +3 |
+| one name within the other (*Baebius Hispanus* / *Baebius Hispanus Marcellus Silo*) | +3 |
+| similar names / one name part shared and nothing else | +1 / +1 |
+| same praenomen / different (often brothers, or father and son) | +1 / −4 |
 | same father's name / similar / different | +4 / +1 / −6 |
+| same filiation (*C. f.*) / different | +1 / −6 |
+| one freeborn (*C. f.*), one freed (*C. l.*) | −6 |
 | same place / different place | +2 / −1 |
 | dates overlap / within a generation (30 years) / up to a lifetime (80) / beyond | +2 / 0 / −4 / −8 |
 | same role | +1 |
 | both in the same source | −6 |
 
 A pair scoring 8 or more is **likely**, but only if the name and the father's name both
-agree; without them it is at most **possible** (4 to 7). Homonymy is common in the
+agree; without them it is at most **possible** (4 to 7). A filiation is not enough for
+*likely*: it gives only the father's praenomen, which thousands of fathers share. Homonymy is common in the
 ancient world and in any village, and a name with a place and a date is not enough.
 Two entries in one text are usually two people.
 
@@ -140,28 +153,38 @@ gemini skills install https://github.com/Episteme-Research-Studio/homonymos --pa
   Aristeides son of Philon, in one list, whom nothing in the table can tell apart. The
   same-source rule keeps them apart from each other, and the conflict check catches a
   reviewer who joins both to a third record.
+- **A Roman test set of 17 attestations** (`tests/data/roman.csv`) of 10 persons: a
+  senator under his full name, his long name and in Greek; his son with the same name
+  and filiation a generation later; his brother; a priest under three forms; a namesake
+  with another father; a second man of that name in the same list; a freedman of the
+  family; a woman; a consul named by his cognomen alone. All 9 true pairs are proposed
+  (version 0.1: 1); the namesake, the second man in the list and the freedman stay
+  below the review threshold; the son and the brother are proposed with "dates 37 years
+  apart" and "different praenomina" in their reasons.
 - **A real OpenRefine (3.10.1).** OpenRefine's own reconciliation, run against the
   service with the test set split into reference and queries
   (`tests/openrefine/run_openrefine.py`): 13 queries, 8 matched automatically and all 8
   right, the true person ranked first for all 13.
-- **A published prosopography.** Against the *Prosopographia Imperii Romani* (10,819
-  persons, `benchmarks/pir/`), Homonymos made no *likely* claim the editors would
-  reject, but proposed only 7 of the 182 identifications the editors themselves
-  suggest. Roman senators known by a short and a long form of their names are beyond
-  version 0.1, which compares a name as one string; and about half the editors'
-  identifications rest on careers, not names. See
-  [benchmarks/pir/RESULTS.md](benchmarks/pir/RESULTS.md).
-- **Python and R agree exactly** (`tests/crosscheck/crosscheck.py`) on the test set and
-  on 2,000 synthetic attestations: 123,802 scored pairs, every score, band and reason,
-  and the persons and 340 conflicts built from 3,000 random decisions.
-- **Speed.** About 300,000 comparisons a second in Python on one core; the 10,819 PIR
-  persons take 3.5 seconds. The cost grows with the square of the block size, so a
+- **A published prosopography.** Against the *Prosopographia Imperii Romani* (10,818
+  persons, `benchmarks/pir/`), Homonymos makes no *likely* claim the editors would
+  reject, and proposes 14 of the 182 identifications the editors themselves suggest
+  (version 0.1: 8), for 7% more pairs to review. Most of the rest cannot be found from
+  names: about half rest on careers, and many name a man by one cognomen, which on its
+  own means little among 10,000 senators and knights (`--min-score 2` proposes 49 of
+  them, among about 48,700 pairs). See [benchmarks/pir/RESULTS.md](benchmarks/pir/RESULTS.md).
+- **Python and R agree exactly** (`tests/crosscheck/crosscheck.py`) on both test sets
+  and on 2,000 synthetic attestations, Greek and Roman: 92,000 scored pairs, every
+  score, band and reason, and the persons and 362 conflicts built from 3,000 random
+  decisions.
+- **Speed.** About 300,000 comparisons a second in Python on one core; the 10,818 PIR
+  persons take about 4 seconds. The cost grows with the square of the block size, so a
   table dominated by a few very common names is slower.
 
 The weights are a stated starting point, not values fitted to data. Homonymos knows
 nothing of name frequency (a rare name agreeing counts as much as a common one), of
-kinship other than the father's name, of the parts of a Roman name, or of spellings
-that differ in their first three letters. Decisions remain the reviewer's.
+kinship other than the father's name and filiation, of adoption or of careers, or of
+single-word spellings that differ in their first three letters. Decisions remain the
+reviewer's.
 
 ## Development
 
@@ -174,8 +197,10 @@ R CMD INSTALL r/homonymos && python tests/crosscheck/crosscheck.py
 R CMD check --as-cran r/homonymos_*.tar.gz            # after R CMD build r/homonymos
 ```
 
-The Python package is split by stage of the method: `names`, `similarity`, `records`,
-`settings`, `scoring`, `pairs`, `decisions`, `review`, `resolve`, `reconcile`, `cli`.
+The Python package is split by stage of the method: `names`, `nameparts`, `similarity`,
+`records`, `settings`, `scoring`, `pairs`, `decisions`, `review`, `resolve`,
+`reconcile`, `cli`; see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md),
+[docs/DECISIONS.md](docs/DECISIONS.md) and [docs/TESTING.md](docs/TESTING.md).
 The R package has one file for each of the same stages. Every change runs the whole
 suite on Python 3.10 to 3.14 and `R CMD check` on Linux, macOS and Windows. See
 [CONTRIBUTING.md](CONTRIBUTING.md).

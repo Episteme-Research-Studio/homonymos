@@ -1,15 +1,17 @@
 Package: homonymos
 Type: Package
 Title: Are These Attestations the Same Person? Transparent Record Linkage
-Version: 0.1.0
+Version: 0.2.0
 Authors@R: c(
-    person("Denis", "Hakszer", email = "denis@epistemeresearchstudio.com", role = c("aut", "cre")),
+    person("Denis", "Hakszer", email = "denis@epistemeresearchstudio.com", role = c("aut", "cre"),
+           comment = c(ORCID = "0000-0002-3354-7315")),
     person("Episteme Research Studio, s.r.o.", role = c("cph", "fnd")))
 Description: Proposes which attestations of a name (in inscriptions, papyri,
     registers or archives) may belong to one person, with a stated reason for
     every point of every score; reads the reviewer's log of decisions; and builds
     persons from those decisions alone, reporting contradictions. Greek and Latin
-    spellings of one name are brought together. Names are compared with the
+    spellings of one name are brought together, and Roman names are read into
+    praenomen, filiation, tribe and name proper. Names are compared with the
     Jaro-Winkler similarity (Winkler 1990, <https://eric.ed.gov/?id=ED325505>).
     A port of the 'Python' package of the same name, rule for rule.
 License: MIT + file LICENSE

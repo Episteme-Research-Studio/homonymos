@@ -18,7 +18,7 @@ praenomen or \code{""}), \code{parts} (the name proper, word by word) and \code{
 \description{
 Under the \code{"classical"} rules a Roman name is read as an epigrapher reads it: a
 praenomen at the start (abbreviated, \emph{C.}, \emph{Ti.}, \emph{M'.}, or written out, \emph{Gaius},
-\emph{\u0393\u03ac\u03b9\u03bf\u03c2}), a filiation (\emph{C. f.}, \emph{L. n.}) whose first praenomen is the father's,
+or in Greek script), a filiation (\emph{C. f.}, \emph{L. n.}) whose first praenomen is the father's,
 a freedman's mark (\emph{L. l.}), and a tribe (\emph{Fab.}, \emph{Quir.}), leaving the name proper,
 with common nomen abbreviations (\emph{Aur.}, \emph{Fl.}, \emph{Cl.}) written out. A Greek name comes
 through whole. Under the \code{"plain"} rules the parts are the words.

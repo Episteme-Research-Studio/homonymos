@@ -1,11 +1,11 @@
 ---
 name: homonymos
-description: Decide which attestations of a name belong to the same person, in prosopography, epigraphy, papyrology, archives or genealogy, with a stated reason for every match and a log of every decision. Use when someone asks whether names in a table, inscription list, register or catalogue refer to one person or several, asks to find duplicate people, or to build a list of persons from attestations. Handles Greek and Latin spellings of one name.
+description: Decide which attestations of a name belong to the same person, in prosopography, epigraphy, papyrology, archives or genealogy, with a stated reason for every match and a log of every decision. Use when someone asks whether names in a table, inscription list, register or catalogue refer to one person or several, asks to find duplicate people, or to build a list of persons from attestations. Handles Greek and Latin spellings of one name and reads Roman names (praenomen, filiation, tribe, freedmen).
 license: MIT (see LICENSE)
 compatibility: Needs Python 3.10 or later and a shell. No network access and no other packages.
 metadata:
   author: Denis Hakszer, Episteme Research Studio
-  version: "0.1.0"
+  version: "0.2.0"
   homepage: https://epistemeresearchstudio.com/workshop/homonymos/
   source: https://github.com/Episteme-Research-Studio/homonymos
 ---
@@ -44,6 +44,9 @@ read it when the person asks why a pair scored as it did.
    (integers, BC negative), role and source. Ask about any you cannot map. Use
    `--rules classical` for Greek and Latin names (the default) and `--rules plain`
    for modern names, where Latin endings must not be merged.
+   Give Roman names whole, as written (`C. Iulius C. f. Fab. Rufus`): Homonymos reads the
+   praenomen, filiation, freedman's mark and tribe itself. Do not strip or expand them
+   first, and do not move a filiation into the father's-name column.
 2. **Propose pairs.**
    `python3 scripts/hm.py candidates FILE --columns '{"patronym": "father"}' -o candidates.csv`
    It prints how many pairs it found, and how many are likely or possible. If it
@@ -87,8 +90,9 @@ a01,a02,13,likely,+4 same name (Dionysios); +4 same father's name (Hermias); +2 
 
 ## What Homonymos does not do
 
-It does not know family trees, kinship terms other than the father's name, or how
-common a name is in a region (a common name agreeing counts as much as a rare one).
-It compares names only within blocks that share the first three letters of their
-key, so spellings that differ at the start (Hekataios, Ekataios) are not proposed:
-mention this when the material has such spellings.
+It does not know family trees, adoptions, careers, kinship terms other than the father's
+name and filiation, or how common a name is in a region (a common name agreeing counts
+as much as a rare one). A man named by one cognomen alone scores only +1 for the name:
+if the person is looking for such identifications, suggest `--min-score 2` and warn that
+the list gets much longer. One-word spellings that differ at the start (Hekataios,
+Ekataios) are not compared: mention this when the material has such spellings.

@@ -1,8 +1,3 @@
-ev <- function(a, b) {
-  sc <- hm_score_pair(rec("a", a), rec("b", b))
-  stats::setNames(sc$evidence$points, sc$evidence$kind)
-}
-
 test_that("praenomen and tribe do not hide the same name", {
   expect_equal(ev("C. Iulius C. f. Fab. Rufus", "C. Iulius Rufus")[["same name"]], 4L)
 })
@@ -27,16 +22,18 @@ test_that("praenomen, filiation and status", {
 })
 
 test_that("part evidence is never likely", {
-  sc <- hm_score_pair(rec("a", "Q. Baebius Hispanus", patronym = "Quintus", place = "Roma", date_from = 120, role = "cos"),
-                      rec("b", "Q. Baebius Hispanus Marcellus", patronym = "Quintus", place = "Roma", date_from = 120, role = "cos"))
+  a <- rec("a", "Q. Baebius Hispanus", patronym = "Quintus", place = "Roma", date_from = 120, role = "cos")
+  b <- rec("b", "Q. Baebius Hispanus Marcellus", patronym = "Quintus", place = "Roma", date_from = 120, role = "cos")
+  sc <- hm_score_pair(a, b)
   expect_gte(sc$points, 8)
   expect_equal(hm_band(sc), "possible")
 })
 
 test_that("pairs meet through a shared part, once", {
-  got <- hm_candidates(rbind(rec("a", "Q. Baebius Hispanus", role = "s"), rec("b", "Calvisius Baebius Hispanus Silo", role = "s")))
-  expect_equal(nrow(got), 1)
-  expect_equal(nrow(hm_candidates(rbind(rec("a", "C. Iulius Rufus Celer"), rec("b", "C. Iulius Rufus Celer")), minimum = -100)), 1)
+  two <- rbind(rec("a", "Q. Baebius Hispanus", role = "s"), rec("b", "Calvisius Baebius Hispanus Silo", role = "s"))
+  expect_equal(nrow(hm_candidates(two)), 1)
+  same <- rbind(rec("a", "C. Iulius Rufus Celer"), rec("b", "C. Iulius Rufus Celer"))
+  expect_equal(nrow(hm_candidates(same, minimum = -100)), 1)
 })
 
 test_that("the Roman test set", {
