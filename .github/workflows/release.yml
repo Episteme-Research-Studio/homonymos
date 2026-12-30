@@ -73,6 +73,12 @@ jobs:
         run: |
           awk -v v="## [${GITHUB_REF_NAME#v}]" 'index($0, v)==1 {on=1; next} /^## \[/ {on=0} on' CHANGELOG.md > notes.md
           cat notes.md
-      - run: gh release create "$GITHUB_REF_NAME" dist/* --title "Homonymos ${GITHUB_REF_NAME}" --notes-file notes.md
+      - name: Create the release, or add the files to one made by hand
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" dist/* --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" dist/* --title "Homonymos ${GITHUB_REF_NAME}" --notes-file notes.md
+          fi
         env:
           GH_TOKEN: ${{ github.token }}
