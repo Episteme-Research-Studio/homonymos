@@ -21,8 +21,8 @@ Names that are neither the same nor similar are not scored at all.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
 from enum import Enum
+from typing import NamedTuple
 
 from .names import name_key, plain
 from .records import Record
@@ -59,8 +59,7 @@ class Band(str, Enum):
     UNLIKELY = "unlikely"
 
 
-@dataclass(frozen=True)
-class Evidence:
+class Evidence(NamedTuple):
     """One item of evidence: its points, its kind, and the sentence that explains it."""
 
     points: int
@@ -72,8 +71,7 @@ class Evidence:
         return f"{self.points:+d} {self.text}"
 
 
-@dataclass(frozen=True)
-class Score:
+class Score(NamedTuple):
     """The score of a pair: total points and the evidence behind them."""
 
     points: int
@@ -166,8 +164,14 @@ def score_pair(a: Record, b: Record, settings: Settings = DEFAULT) -> Score | No
     first = _names(a, b, settings)
     if first is None:
         return None
-    evidence = [first] + [e for rule in _RULES if (e := rule(a, b, settings)) is not None]
-    return Score(sum(e.points for e in evidence), tuple(evidence))
+    evidence = [first]
+    points = first.points
+    for rule in _RULES:
+        e = rule(a, b, settings)
+        if e is not None:
+            evidence.append(e)
+            points += e.points
+    return Score(points, tuple(evidence))
 
 
 def band(score: Score, settings: Settings = DEFAULT) -> Band:
