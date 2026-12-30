@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640">
+  <defs><clipPath id="l"><circle cx="0" cy="0" r="26"/></clipPath></defs>
+  <rect width="1280" height="640" fill="#141B2D"/>
+  <rect x="24" y="24" width="1232" height="592" fill="none" stroke="#B08D3C" stroke-width="2" opacity="0.6"/>
+  <g transform="translate(200,300) scale(1.55) translate(-80,-80)">
+    <circle cx="80" cy="80" r="74" fill="none" stroke="#B08D3C" stroke-width="3"/>
+    <circle cx="80" cy="80" r="66" fill="none" stroke="#B08D3C" stroke-width="1" opacity="0.55"/>
+    <g transform="translate(66,80)"><circle cx="28" cy="0" r="26" fill="#B08D3C" clip-path="url(#l)"/></g>
+    <circle cx="66" cy="80" r="26" fill="none" stroke="#B08D3C" stroke-width="6"/>
+    <circle cx="94" cy="80" r="26" fill="none" stroke="#B08D3C" stroke-width="6"/>
+  </g>
+  <text x="370" y="250" font-family="Crimson Text" font-size="96" fill="#F3EBDD">Homonymos</text>
+  <text x="372" y="312" font-family="Crimson Text" font-style="italic" font-size="40" fill="#B08D3C">Are these attestations the same person?</text>
+  <text x="372" y="392" font-family="Crimson Text" font-size="30" fill="#D8CFC0">Greek and Roman names, a stated reason for every point,</text>
+  <text x="372" y="434" font-family="Crimson Text" font-size="30" fill="#D8CFC0">persons built only from a reviewer’s decisions.</text>
+  <text x="372" y="506" font-family="Crimson Text" font-size="26" fill="#9AA3B5">Python · R · OpenRefine · Agent skill</text>
+  <text x="1216" y="584" text-anchor="end" font-family="Crimson Text" font-size="24" letter-spacing="2" fill="#B08D3C">EPISTEME RESEARCH STUDIO</text>
+</svg>
