@@ -1,6 +1,24 @@
+<div align="center">
+
+<img src="docs/assets/homonymos-mark.svg" alt="Homonymos" width="96" height="96">
+
 # Homonymos
 
-**Are these attestations the same person?**
+### Are these attestations the same person?
+
+*Transparent record linkage for prosopography, archives and genealogy: a stated reason for every point, and persons built only from a reviewer's decisions.*
+
+[![CI](https://github.com/Episteme-Research-Studio/homonymos/actions/workflows/ci.yml/badge.svg)](https://github.com/Episteme-Research-Studio/homonymos/actions/workflows/ci.yml)
+[![licence: MIT](https://img.shields.io/badge/licence-MIT-1F2A44)](LICENSE)
+[![python](https://img.shields.io/badge/python-%E2%89%A53.10-1F2A44)](pyproject.toml)
+[![R](https://img.shields.io/badge/R-%E2%89%A54.1-1F2A44)](r/homonymos/DESCRIPTION)
+[![Agent Skills](https://img.shields.io/badge/agent%20skill-Claude%20%C2%B7%20Codex%20%C2%B7%20Copilot%20%C2%B7%20Gemini-B08D3C)](skills/homonymos/SKILL.md)
+
+[The method](#the-method) · [Python](#python) · [OpenRefine](#openrefine) · [R](#r) · [Agent skill](#agent-skill) · [What it has been tested on](#what-it-has-been-tested-on-and-what-that-does-not-establish) · [Documentation](docs/)
+
+</div>
+
+---
 
 Dionysios son of Hermias appears in four inscriptions from Rhodes. A miller is entered
 in three parish registers under three spellings. Prosopographers, archivists and
