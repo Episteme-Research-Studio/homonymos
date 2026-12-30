@@ -2,15 +2,24 @@ Package: homonymos
 Type: Package
 Title: Are These Attestations the Same Person? Transparent Record Linkage
 Version: 0.1.0
-Authors@R: person("Denis", "Hakszer", email = "denis@epistemeresearchstudio.com", role = c("aut", "cre"))
+Authors@R: c(
+    person("Denis", "Hakszer", email = "denis@epistemeresearchstudio.com", role = c("aut", "cre")),
+    person("Episteme Research Studio, s.r.o.", role = c("cph", "fnd")))
 Description: Proposes which attestations of a name (in inscriptions, papyri,
     registers or archives) may belong to one person, with a stated reason for
-    every point of every score; keeps a log of the reviewer's decisions; and
-    builds persons from those decisions, reporting contradictions. Greek and
-    Latin spellings of one name are brought together. A port of the Python
-    package of the same name, rule for rule.
+    every point of every score; reads the reviewer's log of decisions; and builds
+    persons from those decisions alone, reporting contradictions. Greek and Latin
+    spellings of one name are brought together. Names are compared with the
+    Jaro-Winkler similarity (Winkler 1990, <https://eric.ed.gov/?id=ED325505>).
+    A port of the 'Python' package of the same name, rule for rule.
 License: MIT + file LICENSE
+URL: https://epistemeresearchstudio.com/workshop/homonymos/,
+    https://github.com/Episteme-Research-Studio/homonymos
+BugReports: https://github.com/Episteme-Research-Studio/homonymos/issues
 Encoding: UTF-8
-Imports: stringi, utils
+Depends: R (>= 4.1)
+Imports: stats, stringi, utils
 Suggests: testthat (>= 3.0.0)
 Config/testthat/edition: 3
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.1
