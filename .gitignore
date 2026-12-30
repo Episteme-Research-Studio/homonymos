@@ -3,3 +3,13 @@ __pycache__/
 dist/
 build/
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.coverage
+coverage.xml
+htmlcov/
+.venv/
+*.Rcheck/
+*.tar.gz
+r/homonymos/..Rcheck/
