@@ -27,7 +27,7 @@ jobs:
         with:
           python-version: "3.13"
           activate-environment: true
-      - run: uv pip install -e . --group lint
+      - run: uv pip install -e . --group lint --group test
       - run: ruff check .
       - run: ruff format --check .
       - run: mypy

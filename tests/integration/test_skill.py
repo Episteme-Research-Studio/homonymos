@@ -59,7 +59,9 @@ def test_referenced_files_exist() -> None:
 
 @pytest.mark.skipif(shutil.which("skills-ref") is None, reason="skills-ref not installed")
 def test_reference_validator() -> None:
-    p = subprocess.run(["skills-ref", "validate", str(SKILL)], capture_output=True, text=True, check=False)
+    p = subprocess.run(
+        ["skills-ref", "validate", str(SKILL)], capture_output=True, text=True, encoding="utf-8", check=False
+    )
     assert p.returncode == 0, p.stdout + p.stderr
 
 
