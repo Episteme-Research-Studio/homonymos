@@ -76,6 +76,7 @@ def test_bundled_script_runs_without_the_installed_package(gold_path: Path, tmp_
         cwd=SKILL,
         capture_output=True,
         text=True,
+        encoding="utf-8",
         check=False,
     )
     assert p.returncode == 0, p.stderr

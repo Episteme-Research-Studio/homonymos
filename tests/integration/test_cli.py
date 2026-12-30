@@ -138,6 +138,7 @@ def test_installed_entry_point(gold_path: Path) -> None:
         [sys.executable, "-m", "homonymos", "candidates", str(gold_path)],
         capture_output=True,
         text=True,
+        encoding="utf-8",
         check=False,
     )
     assert p.returncode == 0
