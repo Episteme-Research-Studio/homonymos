@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "homonymos"
+version = "0.1.0"
+description = "Are these attestations the same person? Transparent record linkage for prosopography, archives and genealogy."
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Denis Hakszer", email = "denis@epistemeresearchstudio.com"}]
+requires-python = ">=3.9"
+dependencies = []
+keywords = ["prosopography", "record linkage", "digital humanities", "epigraphy", "openrefine", "reconciliation"]
+classifiers = [
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Intended Audience :: Science/Research",
+  "Topic :: Sociology :: History",
+]
+
+[project.urls]
+Homepage = "https://epistemeresearchstudio.com/workshop.html"
+
+[project.scripts]
+homonymos = "homonymos.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

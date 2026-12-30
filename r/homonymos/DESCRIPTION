@@ -1,0 +1,16 @@
+Package: homonymos
+Type: Package
+Title: Are These Attestations the Same Person? Transparent Record Linkage
+Version: 0.1.0
+Authors@R: person("Denis", "Hakszer", email = "denis@epistemeresearchstudio.com", role = c("aut", "cre"))
+Description: Proposes which attestations of a name (in inscriptions, papyri,
+    registers or archives) may belong to one person, with a stated reason for
+    every point of every score; keeps a log of the reviewer's decisions; and
+    builds persons from those decisions, reporting contradictions. Greek and
+    Latin spellings of one name are brought together. A port of the Python
+    package of the same name, rule for rule.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Imports: stringi, utils
+Suggests: testthat (>= 3.0.0)
+Config/testthat/edition: 3

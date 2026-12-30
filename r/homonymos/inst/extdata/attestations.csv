@@ -1,0 +1,33 @@
+id,name,patronym,place,date_from,date_to,role,source,true_person
+a01,Dionysios,Hermias,Rhodes,-250,-220,priest,IG XII 1 test 1,T01
+a02,Διονύσιος,Ἑρμίας,Rhodes,-240,-230,priest,IG XII 1 test 2,T01
+a03,Dionysius,Hermias,Rhodes,-235,-235,,Latin dedication test 3,T01
+a04,Dionysios,Apollonios,Rhodes,-245,-225,,IG XII 1 test 4,T02
+a05,Dionysios,Hermias,Halikarnassos,-120,-100,,I.Halikarnassos test 5,T03
+a06,Dionysios,,Rhodes,-230,-210,priest,Lindos test 6,T01
+a07,Hermias,Dionysios,Rhodes,-210,-190,,IG XII 1 test 7,T04
+a08,Hermias,Dionysios,Rhodes,-205,-195,,IG XII 1 test 8,T04
+a09,Apollonios,Menippos,Kos,-300,-280,ambassador,IG XII 4 test 9,T05
+a10,Apollonius,Menippus,Kos,-290,-290,,Delos test 10,T05
+a11,Apollonios,Menippos,Kos,-180,-160,,IG XII 4 test 11,T06
+a12,Apollonios,Menekrates,Kos,-295,-285,,IG XII 4 test 12,T07
+a13,Menippos,Apollonios,Kos,-270,-250,,IG XII 4 test 13,T08
+a14,Aristeides,Philon,Iasos,-190,-170,stephanephoros,I.Iasos test 14,T09
+a15,Aristides,Philon,Iasos,-180,-180,,I.Iasos test 15,T09
+a16,Aristeides,Philon,Iasos,-185,-175,,List of names test 16,T09
+a17,Aristeides,Philon,Iasos,-185,-175,,List of names test 16,T10
+a18,Theodotos,Theodotos,Knidos,-150,-130,,I.Knidos test 18,T11
+a19,Theodotos,Theodotos,Knidos,-140,-140,,I.Knidos test 19,T11
+a20,Theodoros,Theodotos,Knidos,-145,-135,,I.Knidos test 20,T12
+a21,Kallikrates,,Myndos,-330,-300,,Myndos test 21,T13
+a22,Kallicrates,Nikias,Myndos,-320,-310,,Myndos test 22,T13
+a23,Kallikrates,Nikias,Mylasa,-200,-180,,I.Mylasa test 23,T14
+a24,Philippos,Antigonos,Kaunos,-250,-250,,I.Kaunos test 24,T15
+a25,Philippus,Antigonus,Caunus,-250,-240,,Latin list test 25,T15
+a26,Philippos,Antipatros,Kaunos,-250,-240,,I.Kaunos test 26,T16
+a27,Artemidoros,Zenon,Stratonikeia,-90,-70,priest,I.Stratonikeia test 27,T17
+a28,Artemidorus,Zeno,Stratonicea,-85,-75,,Latin dedication test 28,T17
+a29,Artemidoros,Zenon,Stratonikeia,-20,10,,I.Stratonikeia test 29,T18
+a30,Ἀρτεμίδωρος,Ζήνων,Στρατονίκεια,-80,-80,priest,I.Stratonikeia test 30,T17
+a31,Hekataios,Hekataios,Miletos,-500,-480,,Herodotos test 31,T19
+a32,Hecataeus,,Miletus,-500,-490,,Latin author test 32,T19
