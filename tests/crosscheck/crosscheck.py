@@ -10,6 +10,7 @@ from 3,000 random decisions. Needs Rscript and the R package installed.
 from __future__ import annotations
 
 import csv
+import os
 import random
 import subprocess
 import sys
@@ -28,7 +29,7 @@ def r(code: str) -> None:
     subprocess.run(
         ["Rscript", "-e", f"suppressMessages(library(homonymos)); {code}"],
         check=True,
-        env={"LANG": "C.UTF-8", "PATH": "/usr/bin:/usr/local/bin:/opt/homebrew/bin"},
+        env={**os.environ, "LANG": "C.UTF-8"},
     )
 
 

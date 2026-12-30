@@ -20,6 +20,7 @@ jobs:
       - uses: astral-sh/setup-uv@v6
         with:
           python-version: "3.13"
+          activate-environment: true
       - name: Check that the tag, the package and the R package agree on the version
         run: |
           tag="${GITHUB_REF_NAME#v}"
