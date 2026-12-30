@@ -9,7 +9,7 @@ version number.
 
 ## [0.2.0] - 2026-12-31
 
-Roman names. On the Roman test set, 0.2 proposes all 9 true pairs (0.1: 1) and keeps
+First public release. Roman names. On the Roman test set, 0.2 proposes all 9 true pairs (0.1: 1) and keeps
 every trap below the review threshold (0.1 let two through). On the *Prosopographia
 Imperii Romani* it proposes 14 of the editors' 182 identifications (0.1: 8) for 7% more
 pairs to review, and still makes no *likely* claim the editors would reject.
@@ -33,9 +33,10 @@ pairs to review, and still makes no *likely* claim the editors would reject.
 - Latin endings are brought to their Greek forms word by word, so *Iulius Rufus* and
   *Ἰούλιος Ῥοῦφος* share one key. Single-word names key as before.
 
-## [0.1.0] - 2026-12-31
+## [0.1.0] - 2026-12-30
 
-First public release.
+Tagged, not published separately; its features are all in 0.2.0, and the benchmark
+compares the two.
 
 ### Added
 
