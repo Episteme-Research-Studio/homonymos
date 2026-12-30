@@ -82,7 +82,7 @@ exclude_also = ["if __name__ == .__main__.:", "if TYPE_CHECKING:", "\\.\\.\\."]
 line-length = 110
 target-version = "py310"
 src = ["src", "tests"]
-extend-exclude = ["skill/homonymos/homonymos"]
+extend-exclude = ["skills/homonymos/scripts/homonymos"]
 
 [tool.ruff.lint]
 select = ["E", "W", "F", "I", "B", "UP", "SIM", "C4", "PT", "RUF", "N", "D", "ANN", "S", "PL", "PERF"]
@@ -99,6 +99,8 @@ ignore = [
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["D", "ANN401", "S", "PLR0915", "PLC0415", "N802"]
 "tests/crosscheck/**" = ["D", "ANN", "T201", "INP001"]
+"tools/**" = ["D", "T201", "INP001"]
+"skills/**" = ["D", "INP001"]
 "tests/openrefine/**" = ["D", "T201", "INP001", "S310", "S603", "PLR0915", "C901", "PLR0912"]
 
 [tool.ruff.lint.pydocstyle]
@@ -107,7 +109,8 @@ convention = "google"
 [tool.mypy]
 python_version = "3.10"
 strict = true
-files = ["src", "tests"]
+files = ["src", "tests", "tools"]
+mypy_path = ["tools"]
 warn_unreachable = true
 
 [[tool.mypy.overrides]]
