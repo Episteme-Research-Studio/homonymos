@@ -9,6 +9,8 @@
 *Transparent record linkage for prosopography, archives and genealogy: a stated reason for every point, and persons built only from a reviewer's decisions.*
 
 [![CI](https://github.com/Episteme-Research-Studio/homonymos/actions/workflows/ci.yml/badge.svg)](https://github.com/Episteme-Research-Studio/homonymos/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/homonymos?color=B08D3C)](https://pypi.org/project/homonymos/)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25817358.svg)](https://doi.org/10.5281/zenodo.25817358)
 [![licence: MIT](https://img.shields.io/badge/licence-MIT-1F2A44)](LICENSE)
 [![python](https://img.shields.io/badge/python-%E2%89%A53.10-1F2A44)](pyproject.toml)
 [![R](https://img.shields.io/badge/R-%E2%89%A54.1-1F2A44)](r/homonymos/DESCRIPTION)
@@ -225,9 +227,12 @@ suite on Python 3.10 to 3.14 and `R CMD check` on Linux, macOS and Windows. See
 
 ## Licence and citation
 
-MIT. © 2026 Episteme Research Studio, s.r.o. Please cite the version you used; the
-details are in [CITATION.cff](CITATION.cff), and GitHub's *Cite this repository* gives
-them in APA and BibTeX.
+MIT. © 2026 Episteme Research Studio, s.r.o. Please cite the version you used. Every
+version is archived on Zenodo: [10.5281/zenodo.25817358](https://doi.org/10.5281/zenodo.25817358)
+stands for all versions and resolves to the latest; version 0.2.0 is
+[10.5281/zenodo.25817359](https://doi.org/10.5281/zenodo.25817359). The details are in
+[CITATION.cff](CITATION.cff), and GitHub's *Cite this repository* gives them in APA and
+BibTeX.
 
 Made by [Denis Hakszer](https://orcid.org/0000-0002-3354-7315) at
 [Episteme Research Studio](https://epistemeresearchstudio.com).
