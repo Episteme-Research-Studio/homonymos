@@ -20,11 +20,11 @@ version: 0.2.0
 doi: 10.5281/zenodo.25817359
 identifiers:
   - type: doi
-    value: 10.5281/zenodo.25817358
-    description: "All versions (the concept DOI); resolves to the latest version"
-  - type: doi
     value: 10.5281/zenodo.25817359
     description: "Version 0.2.0"
+  - type: doi
+    value: 10.5281/zenodo.25817358
+    description: "All versions (the concept DOI); resolves to the latest version"
 date-released: "2026-12-31"
 license: MIT
 repository-code: "https://github.com/Episteme-Research-Studio/homonymos"
